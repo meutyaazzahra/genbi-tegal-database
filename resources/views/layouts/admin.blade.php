@@ -130,7 +130,7 @@
                     <i class="bi bi-speedometer2"></i>
                     <span>Dashboard</span>
                 </a>
-                <a class="nav-link" href="#">
+                <a class="nav-link {{ request()->routeIs('mahasiswa.*') ? 'active' : '' }}" href="{{ route('mahasiswa.index') }}">
                     <i class="bi bi-people"></i>
                     <span>Data Mahasiswa</span>
                 </a>
@@ -157,7 +157,7 @@
                     <i class="bi bi-speedometer2"></i>
                     <span>Dashboard</span>
                 </a>
-                <a class="nav-link" href="#">
+                <a class="nav-link {{ request()->routeIs('mahasiswa.*') ? 'active' : '' }}" href="{{ route('mahasiswa.index') }}">
                     <i class="bi bi-people"></i>
                     <span>Data Mahasiswa</span>
                 </a>

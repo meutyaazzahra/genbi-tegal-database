@@ -24,7 +24,7 @@ return new class extends Migration
             $table->unsignedInteger('toefl');
             $table->unsignedInteger('semester');
             $table->unsignedInteger('jumlah_sks');
-            $table->year('pertama_kali_menerima');
+            $table->string('pertama_kali_menerima');
             $table->unsignedInteger('sudah_berapa_kali_menerima');
             $table->string('jenis_beasiswa', 100);
             $table->decimal('nominal_per_bulan', 12, 2);
