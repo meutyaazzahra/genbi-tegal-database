@@ -1,17 +1,16 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.admin')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
+@section('title', 'Dashboard - Sistem Informasi Beasiswa GenBI')
+
+@section('content')
+    <div class="mb-4">
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Selamat datang di Sistem Informasi Beasiswa GenBI.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            Anda berhasil login sebagai admin.
         </div>
     </div>
-</x-app-layout>
+@endsection
