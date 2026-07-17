@@ -1,47 +1,51 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<div class="container-fluid p-0">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+    <div class="row g-0 min-vh-100">
+
+        {{-- LEFT PANEL --}}
+        <div class="col-lg-7 d-none d-lg-flex">
+
+            @include('auth.partials.left-panel')
+
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        {{-- RIGHT PANEL --}}
+        <div
+            class="col-lg-5 col-12 d-flex align-items-center justify-content-center position-relative"
+            style="
+            background:linear-gradient(135deg,#163A7D,#0F2F69);
+            overflow:hidden;
+        ">
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+            {{-- Decoration --}}
+            <div class="position-absolute rounded-circle"
+                 style="
+                    width:320px;
+                    height:320px;
+                    background:rgba(255,255,255,.06);
+                    top:-120px;
+                    right:-120px;
+                 ">
+            </div>
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <div class="position-absolute rounded-circle"
+                 style="
+                    width:220px;
+                    height:220px;
+                    background:rgba(255,255,255,.04);
+                    bottom:-70px;
+                    left:-70px;
+                 ">
+            </div>
+
+            @include('auth.partials.login-form')
+
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+    </div>
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+</div>
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
 </x-guest-layout>

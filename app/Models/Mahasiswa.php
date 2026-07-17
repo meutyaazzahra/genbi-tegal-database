@@ -9,24 +9,25 @@ class Mahasiswa extends Model
     protected $table = 'mahasiswa';
 
     protected $fillable = [
-        'tahun_genbi',
-        'nama',
-        'nim',
-        'perguruan_tinggi',
-        'tempat_lahir',
-        'tanggal_lahir',
-        'program_studi',
-        'ipk',
-        'toefl',
-        'semester',
-        'jumlah_sks',
-        'pertama_kali_menerima',
-        'sudah_berapa_kali_menerima',
-        'jenis_beasiswa',
-        'nominal_per_bulan',
-        'nominal_per_semester',
-        'keterangan',
-    ];
+    'tahun_genbi',
+    'nama',
+    'nim',
+    'perguruan_tinggi',
+    'tempat_lahir',
+    'tanggal_lahir',
+    'program_studi',
+    'ipk',
+    'toefl',
+    'semester',
+    'jumlah_sks',
+    'pertama_kali_menerima',
+    'sudah_berapa_kali_menerima',
+    'jenis_beasiswa',
+    'nominal_per_bulan',
+    'nominal_per_semester',
+    'keterangan',
+    'tempat_bekerja',
+];
 
     protected $casts = [
         'tanggal_lahir' => 'date',

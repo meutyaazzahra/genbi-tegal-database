@@ -1,55 +1,108 @@
-<section class="space-y-6">
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Delete Account') }}
-        </h2>
+<section>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+    <div class="mb-4">
+
+        <h4 class="fw-bold text-danger mb-1">
+            Zona Berbahaya
+        </h4>
+
+        <p class="text-muted mb-0">
+            Menghapus akun akan menghapus seluruh data administrator secara permanen.
+            Tindakan ini tidak dapat dibatalkan.
         </p>
-    </header>
 
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Delete Account') }}</x-danger-button>
+    </div>
 
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
-            @csrf
-            @method('delete')
+    <form id="deleteAccountForm"
+          method="POST"
+          action="{{ route('profile.destroy') }}">
 
-            <h2 class="text-lg font-medium text-gray-900">
-                {{ __('Are you sure you want to delete your account?') }}
-            </h2>
+        @csrf
+        @method('DELETE')
 
-            <p class="mt-1 text-sm text-gray-600">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
-            </p>
+        <div class="mb-4">
 
-            <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+            <label class="form-label fw-semibold">
 
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Password') }}"
-                />
+                Konfirmasi Password
 
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
-            </div>
+            </label>
 
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancel') }}
-                </x-secondary-button>
+            <input
+                type="password"
+                name="password"
+                class="form-control form-control-lg rounded-3 @if($errors->userDeletion->has('password')) is-invalid @endif"
+                placeholder="Masukkan password">
 
-                <x-danger-button class="ms-3">
-                    {{ __('Delete Account') }}
-                </x-danger-button>
-            </div>
-        </form>
-    </x-modal>
+            @if($errors->userDeletion->has('password'))
+
+                <div class="invalid-feedback d-block">
+
+                    {{ $errors->userDeletion->first('password') }}
+
+                </div>
+
+            @endif
+
+        </div>
+
+        <button
+            type="button"
+            id="btnDeleteAccount"
+            class="btn btn-danger rounded-pill px-4">
+
+            <i class="bi bi-trash-fill me-2"></i>
+
+            Hapus Akun
+
+        </button>
+
+    </form>
+
 </section>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function(){
+
+    const btn = document.getElementById('btnDeleteAccount');
+
+    if(btn){
+
+        btn.addEventListener('click', function(){
+
+            Swal.fire({
+
+                title: 'Hapus akun?',
+
+                text: 'Akun administrator akan dihapus permanen.',
+
+                icon: 'warning',
+
+                showCancelButton: true,
+
+                confirmButtonColor: '#dc3545',
+
+                cancelButtonColor: '#6c757d',
+
+                confirmButtonText: 'Ya, hapus',
+
+                cancelButtonText: 'Batal'
+
+            }).then((result)=>{
+
+                if(result.isConfirmed){
+
+                    document.getElementById('deleteAccountForm').submit();
+
+                }
+
+            });
+
+        });
+
+    }
+
+});
+
+</script>

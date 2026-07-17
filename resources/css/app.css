@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ================= RESPONSIVE NAVBAR ================= */
+
+.bi-logo{
+    width:60px;
+    height:auto;
+}
+
+.admin-navbar{
+    padding:14px 22px;
+}
+
+@media (max-width:768px){
+
+    .bi-logo{
+        width:42px;
+    }
+
+    .navbar-brand{
+        gap:12px !important;
+    }
+
+    .navbar-brand .fw-bold{
+        font-size:1rem !important;
+        line-height:1.2;
+    }
+
+    .navbar-brand .text-white-50{
+        font-size:.75rem !important;
+    }
+
+    .admin-profile-btn{
+        padding:6px 10px;
+    }
+
+}

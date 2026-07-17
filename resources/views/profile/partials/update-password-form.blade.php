@@ -1,48 +1,135 @@
 <section>
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Update Password') }}
-        </h2>
 
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
+    <div class="mb-4">
+
+        <h4 class="fw-bold mb-1">
+            Ubah Password
+        </h4>
+
+        <p class="text-muted mb-0">
+            Gunakan password yang kuat agar akun administrator tetap aman.
         </p>
-    </header>
 
-    <form method="post" action="{{ route('password.update') }}" class="mt-6 space-y-6">
+    </div>
+
+    <form method="POST"
+          action="{{ route('password.update') }}">
+
         @csrf
-        @method('put')
+        @method('PUT')
 
-        <div>
-            <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
-            <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
-        </div>
+        <div class="mb-4">
 
-        <div>
-            <x-input-label for="update_password_password" :value="__('New Password')" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
-        </div>
+            <label class="form-label fw-semibold">
 
-        <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
-        </div>
+                Password Saat Ini
 
-        <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            </label>
 
-            @if (session('status') === 'password-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
-                >{{ __('Saved.') }}</p>
+            <div class="input-group input-group-lg">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-lock-fill"></i>
+
+                </span>
+
+                <input
+                    type="password"
+                    name="current_password"
+                    class="form-control @if($errors->updatePassword->has('current_password')) is-invalid @endif">
+
+            </div>
+
+            @if($errors->updatePassword->has('current_password'))
+
+                <div class="invalid-feedback d-block">
+
+                    {{ $errors->updatePassword->first('current_password') }}
+
+                </div>
+
             @endif
+
         </div>
+
+
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+
+                Password Baru
+
+            </label>
+
+            <div class="input-group input-group-lg">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+
+                </span>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control @if($errors->updatePassword->has('password')) is-invalid @endif">
+
+            </div>
+
+            @if($errors->updatePassword->has('password'))
+
+                <div class="invalid-feedback d-block">
+
+                    {{ $errors->updatePassword->first('password') }}
+
+                </div>
+
+            @endif
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label class="form-label fw-semibold">
+
+                Konfirmasi Password Baru
+
+            </label>
+
+            <div class="input-group input-group-lg">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                </span>
+
+                <input
+                    type="password"
+                    name="password_confirmation"
+                    class="form-control">
+
+            </div>
+
+        </div>
+
+
+        <div class="d-flex justify-content-end">
+
+            <button
+                type="submit"
+                class="btn btn-warning rounded-pill px-4">
+
+                <i class="bi bi-key-fill me-2"></i>
+
+                Perbarui Password
+
+            </button>
+
+        </div>
+
     </form>
+
 </section>
